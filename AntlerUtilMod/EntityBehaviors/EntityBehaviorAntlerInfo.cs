@@ -1,4 +1,5 @@
 ﻿using HarmonyLib;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -27,7 +28,6 @@ public class EntityBehaviorAntlerInfo : EntityBehavior {
 
     public override void Initialize(EntityProperties properties, JsonObject attributes) {
         base.Initialize(properties, attributes);
-        entity.World.Logger.Event($"BehaviorAntlerInfo initializing...");
 
         growthEBH = entity.GetBehavior<EntityBehaviorAntlerGrowth>();
         if (growthEBH == null) {
@@ -51,7 +51,7 @@ public class EntityBehaviorAntlerInfo : EntityBehavior {
         var infoTextSB = new StringBuilder();
 
         if (growthEBH != null) {
-            var inv = AntlerGrowthFields.CreatureInv(growthEBH);
+            var inv = AntlerGrowthMembers.CreatureInv(growthEBH);
             if (inv != null) {
                 if (inv.Empty) {
                     infoTextSB.AppendLine($"No antlers yet. Wait until the proper season.");
@@ -69,8 +69,8 @@ public class EntityBehaviorAntlerInfo : EntityBehavior {
     string GetIsMaxText() {
         var somethingWrong = "Couldn't determine if they're fully grown.";
         if (growthEBH == null) return somethingWrong;
-        var variants = AntlerGrowthFields.Variants(growthEBH);
-        var inv = AntlerGrowthFields.CreatureInv(growthEBH);
+        var variants = AntlerGrowthMembers.Variants(growthEBH);
+        var inv = AntlerGrowthMembers.CreatureInv(growthEBH);
         var maxGrowth = MaxGrowth;
         if (maxGrowth < 0 || !(maxGrowth < variants.Length)) return somethingWrong;
         var fullyGrownItem = variants[maxGrowth];
@@ -91,10 +91,10 @@ public class EntityBehaviorAntlerInfo : EntityBehavior {
     }
 
     public override string PropertyName() {
-        return "antlerinfo";
+        return "antlerutilmod.antlerinfo";
     }
 }
-public static class AntlerGrowthFields {
+public static class AntlerGrowthMembers {
     public static readonly AccessTools.FieldRef<EntityBehaviorAntlerGrowth, InventoryGeneric> CreatureInv
         = AccessTools.FieldRefAccess<EntityBehaviorAntlerGrowth, InventoryGeneric>("creatureInv");
     public static readonly AccessTools.FieldRef<EntityBehaviorAntlerGrowth, Item[]> Variants
@@ -107,5 +107,13 @@ public static class AntlerGrowthFields {
         = AccessTools.FieldRefAccess<EntityBehaviorAntlerGrowth, float>("grownDurationMonths");
     public static readonly AccessTools.FieldRef<EntityBehaviorAntlerGrowth, float> ShedDurationMonths
         = AccessTools.FieldRefAccess<EntityBehaviorAntlerGrowth, float>("shedDurationMonths");
+    public static readonly AccessTools.FieldRef<EntityBehaviorAntlerGrowth, bool> NoItemDrop
+        = AccessTools.FieldRefAccess<EntityBehaviorAntlerGrowth, bool>("noItemDrop");
+
+
+    public static readonly Action<EntityBehaviorAntlerGrowth, double> LastShedTotalDaysSetter
+        = AccessTools.MethodDelegate<Action<EntityBehaviorAntlerGrowth, double>>(AccessTools.PropertySetter(typeof(EntityBehaviorAntlerGrowth), "LastShedTotalDays"));
+    public static readonly Action<EntityBehaviorAntlerGrowth, ItemStack> SetCreatureItemStack
+        = AccessTools.MethodDelegate<Action<EntityBehaviorAntlerGrowth, ItemStack>>(AccessTools.Method(typeof(EntityBehaviorAntlerGrowth), "SetCreatureItemStack"));
 }
 
