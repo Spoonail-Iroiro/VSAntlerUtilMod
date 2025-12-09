@@ -13,7 +13,7 @@ public class ItemAntlerHammer : Item {
     public override void OnHeldInteractStart(ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel, bool firstEvent, ref EnumHandHandling handling) {
         var bh = entitySel?.Entity.GetBehavior<EntityBehaviorAntlerGrowth>();
 
-        if (bh == null || byEntity is not EntityPlayer player) {
+        if (bh == null || byEntity is not EntityPlayer player || !entitySel.Entity.Alive) {
             base.OnHeldInteractStart(slot, byEntity, blockSel, entitySel, firstEvent, ref handling);
             return;
         }

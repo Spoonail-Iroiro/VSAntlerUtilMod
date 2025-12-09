@@ -49,6 +49,11 @@ public class EntityBehaviorAntlerInfo : EntityBehavior {
     public void Update() {
         if (entity.World.Side == EnumAppSide.Client) return;
 
+        if (!entity.Alive) {
+            AntlerInfoText = "";
+            return;
+        }
+
         var infoTextSB = new StringBuilder();
 
         if (growthEBH != null) {
@@ -93,7 +98,7 @@ public class EntityBehaviorAntlerInfo : EntityBehavior {
 
     public override void GetInfoText(StringBuilder infotext) {
         var infoText = AntlerInfoText;
-        if (infoText == null) return;
+        if (infoText == null || infoText == "") return;
         infotext.AppendLine(infoText);
     }
 
