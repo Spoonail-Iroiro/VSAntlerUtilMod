@@ -1,4 +1,5 @@
-﻿using AntlerUtilMod.Items;
+﻿using AntlerUtilMod.Core;
+using AntlerUtilMod.Items;
 using HarmonyLib;
 
 namespace AntlerUtilMod.Tests {
@@ -53,7 +54,7 @@ namespace AntlerUtilMod.Tests {
 
             var startOfYear = (int)(totalMonths / monthsPerYear) * monthsPerYear;
 
-            var coolTimeTotalMonths = ItemAntlerHammer.GetAntlerCoolTimeTotalMonths(
+            var coolTimeTotalMonths = ForceShedController.CalcAntlerCoolTimeUntilTotalMonths(
                 7.0,
                 Vintagestory.API.Common.EnumHemisphere.North,
                 totalMonths,

@@ -13,7 +13,7 @@ public class ItemAntlerHammer : Item {
     public override void OnHeldInteractStart(ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel, bool firstEvent, ref EnumHandHandling handling) {
         var bh = entitySel?.Entity.GetBehavior<EntityBehaviorAntlerGrowth>();
 
-        if (bh == null) {
+        if (bh == null || byEntity is not EntityPlayer player) {
             base.OnHeldInteractStart(slot, byEntity, blockSel, entitySel, firstEvent, ref handling);
             return;
         }
@@ -30,10 +30,10 @@ public class ItemAntlerHammer : Item {
             return;
         }
 
-        var isShed = ForceShedController.ForceShed(bh, entitySel.Entity);
+        var wasShed = ForceShedController.ForceShed(bh, entitySel.Entity);
 
-        if (isShed) {
-            // TODO: Play sound
+        if (wasShed) {
+            api.World.PlaySoundFor("sounds/player/destruct", player.Player, randomizePitch: false);
         }
     }
 
