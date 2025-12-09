@@ -57,7 +57,7 @@ public class EntityBehaviorAntlerInfo : EntityBehavior {
                 if (inv.Empty) {
                     var coolTimeUntilTotalHours = ForceShedProperties.GetAntlerCoolTimeUntilTotalHours(entity);
                     if (coolTimeUntilTotalHours != null && coolTimeUntilTotalHours - entity.World.Calendar.TotalHours >= 0) {
-                        infoTextSB.AppendLine($"Antlers were get shed manually. Wait until the next season.");
+                        infoTextSB.AppendLine($"Antlers were shed manually. Wait until next season.");
                     }
                     else {
                         infoTextSB.AppendLine($"No antlers yet. Wait until the proper season.");

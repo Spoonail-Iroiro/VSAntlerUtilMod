@@ -29,7 +29,7 @@ public class ItemAntlerHammer : Item {
             return;
         }
 
-        var wasShed = ForceShedController.ForceShed(bh, entitySel.Entity);
+        var wasShed = ForceShedController.ForceShed(bh, entitySel!.Entity);
 
         if (wasShed) {
             api.World.PlaySoundFor("sounds/player/destruct", player.Player, randomizePitch: false);

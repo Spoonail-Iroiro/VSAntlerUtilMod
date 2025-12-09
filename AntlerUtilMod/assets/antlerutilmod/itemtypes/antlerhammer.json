@@ -11,10 +11,10 @@
     "rackable": true,
     "heldItemPitchFollow": 1,
     "toolrackTransform": {
-      "translation": { "x": -0.3, "y": 0.6, "z": 0.025 },
-      "rotation": { "x": 0, "y": 180, "z": 3 },
+      "translation": { "x": -0.08, "y": 0.47, "z": 0.025 },
+      "rotation": { "x": 0, "y": 0, "z": -3 },
       "origin": { "x": 0.5, "y": 0, "z": 0.5 },
-      "scale": 1.8
+      "scale": 1.35
     }
   },
   "shape": { "base": "item/antlerhammer" },
