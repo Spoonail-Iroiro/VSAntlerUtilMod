@@ -1,4 +1,5 @@
-﻿using HarmonyLib;
+﻿using AntlerUtilMod.Items;
+using HarmonyLib;
 
 namespace AntlerUtilMod.Tests {
     public class MyTestClass {
@@ -36,5 +37,32 @@ namespace AntlerUtilMod.Tests {
 
             var handler = MethodInvoker.GetHandler(methodInfo);
         }
+
+        [TestMethod]
+        public void TestCoolTimeCalc() {
+            int currentYear = 10;
+            int currentMonth = 6;
+            int currentDay = 8;
+            double currentHour = 23.0;
+
+            int daysPerMonths = 9;
+            int hoursPerDay = 24;
+            int monthsPerYear = 12;
+
+            var totalMonths = 1.0 * currentYear * monthsPerYear + 1.0 * currentMonth + 1.0 * currentDay / daysPerMonths + currentHour / hoursPerDay / daysPerMonths;
+
+            var startOfYear = (int)(totalMonths / monthsPerYear) * monthsPerYear;
+
+            var coolTimeTotalMonths = ItemAntlerHammer.GetAntlerCoolTimeTotalMonths(
+                7.0,
+                Vintagestory.API.Common.EnumHemisphere.North,
+                totalMonths,
+                startOfYear
+            );
+
+            Console.Write($"{coolTimeTotalMonths - totalMonths}");
+
+        }
     }
+
 }

@@ -1,4 +1,5 @@
-﻿using HarmonyLib;
+﻿using AntlerUtilMod.Core;
+using HarmonyLib;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -54,7 +55,13 @@ public class EntityBehaviorAntlerInfo : EntityBehavior {
             var inv = AntlerGrowthMembers.CreatureInv(growthEBH);
             if (inv != null) {
                 if (inv.Empty) {
-                    infoTextSB.AppendLine($"No antlers yet. Wait until the proper season.");
+                    var coolTimeUntilTotalHours = ForceShedProperties.GetAntlerCoolTimeUntilTotalHours(entity);
+                    if (coolTimeUntilTotalHours != null && coolTimeUntilTotalHours - entity.World.Calendar.TotalHours >= 0) {
+                        infoTextSB.AppendLine($"Antlers were get shed manually. Wait until the next season.");
+                    }
+                    else {
+                        infoTextSB.AppendLine($"No antlers yet. Wait until the proper season.");
+                    }
                 }
                 else {
                     var isMaxText = GetIsMaxText();
