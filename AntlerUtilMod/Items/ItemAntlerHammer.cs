@@ -19,7 +19,6 @@ public class ItemAntlerHammer : Item {
         }
 
         handling = EnumHandHandling.PreventDefault;
-        api.Logger.Event($"Knocking with an antler hammer!:{entitySel!.Entity}");
 
         if (api.Side.IsClient()) return;
 
