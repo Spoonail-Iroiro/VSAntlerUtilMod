@@ -4,7 +4,7 @@
     "file": "game:entities/animal/mammal/hooved/deer-adult.json",
     "path": "/client/behaviors/-",
     "value": {
-      "code": "antlerinfo",
+      "code": "antlerutilmod.antlerinfo",
       "enabledByType": { "*-adult-male": true, "*": false }
     }
   },
@@ -13,7 +13,7 @@
     "file": "game:entities/animal/mammal/hooved/deer-adult.json",
     "path": "/server/behaviors/-",
     "value": {
-      "code": "antlerinfo",
+      "code": "antlerutilmod.antlerinfo",
       "enabledByType": { "*-adult-male": true, "*": false }
     }
   },
@@ -22,7 +22,7 @@
     "file": "game:entities/animal/mammal/hooved/moose-adult.json",
     "path": "/client/behaviors/-",
     "value": {
-      "code": "antlerinfo",
+      "code": "antlerutilmod.antlerinfo",
       "enabledByType": { "*-male": true, "*": false }
     }
   },
@@ -31,7 +31,7 @@
     "file": "game:entities/animal/mammal/hooved/moose-adult.json",
     "path": "/server/behaviors/-",
     "value": {
-      "code": "antlerinfo",
+      "code": "antlerutilmod.antlerinfo",
       "enabledByType": { "*-male": true, "*": false }
     }
   },
@@ -40,7 +40,7 @@
     "file": "game:entities/animal/mammal/hooved/elk-tamed.json",
     "path": "/client/behaviors/-",
     "value": {
-      "code": "antlerinfo",
+      "code": "antlerutilmod.antlerinfo",
       "enabledByType": { "*-male-adult": true, "*": false }
     }
   },
@@ -49,7 +49,7 @@
     "file": "game:entities/animal/mammal/hooved/elk-tamed.json",
     "path": "/server/behaviors/-",
     "value": {
-      "code": "antlerinfo",
+      "code": "antlerutilmod.antlerinfo",
       "enabledByType": { "*-male-adult": true, "*": false }
     }
   },
@@ -58,7 +58,7 @@
     "file": "game:entities/animal/mammal/hooved/elk-semitamed.json",
     "path": "/client/behaviors/-",
     "value": {
-      "code": "antlerinfo",
+      "code": "antlerutilmod.antlerinfo",
       "enabledByType": { "*-male-adult": true, "*": false }
     }
   },
@@ -67,7 +67,7 @@
     "file": "game:entities/animal/mammal/hooved/elk-semitamed.json",
     "path": "/server/behaviors/-",
     "value": {
-      "code": "antlerinfo",
+      "code": "antlerutilmod.antlerinfo",
       "enabledByType": { "*-male-adult": true, "*": false }
     }
   }

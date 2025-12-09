@@ -1,0 +1,53 @@
+{
+	"editor": {
+		"collapsedPaths": "Root/origin/bladebody",
+		"allAngles": false,
+		"entityTextureMode": false
+	},
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textureSizes": {
+	},
+	"textures": {
+		// "handle": "item/tool/material/handle"
+	},
+	"elements": [
+		{
+			"name": "origin",
+			"from": [ 18.0, 0.5, 8.0 ],
+			"to": [ 18.0, 0.5, 8.0 ],
+			"rotationOrigin": [ 8.0, 0.0, 8.0 ],
+			"faces": {
+			},
+			"children": [
+				{
+					"name": "handle",
+					"from": [ -14.5, -0.1, -0.35 ],
+					"to": [ -5.0, 0.59, 0.35 ],
+					"rotationOrigin": [ -14.5, 0.5, -0.35 ],
+					"faces": {
+						"north": { "texture": "#handle", "uv": [ 1.5, 5.0, 11.0, 5.5 ] },
+						"east": { "texture": "#handle", "uv": [ 14.5, 4.0, 15.0, 4.5 ] },
+						"south": { "texture": "#handle", "uv": [ 0.0, 9.0, 9.5, 9.5 ], "windMode": [-1,-1,-1,-1] },
+						"west": { "texture": "#handle", "uv": [ 0.5, 4.0, 1.0, 4.5 ] },
+						"up": { "texture": "#handle", "uv": [ 2.0, 9.0, 11.5, 9.5 ] },
+						"down": { "texture": "#handle", "uv": [ 1.5, 4.0, 11.0, 4.5 ] }
+					}
+				},
+				{
+					"name": "Face2",
+					"from": [ -6.6, -0.502, -1.45 ],
+					"to": [ -5.1, 0.998, 1.45 ],
+					"rotationOrigin": [ -6.6, 0.02, -1.45 ],
+					"faces": {
+						"north": { "texture": "#handle", "uv": [ 1.5, 5.0, 3.0, 6.5 ] },
+						"east": { "texture": "#handle", "uv": [ 10.5, 7.0, 13.0, 8.5 ] },
+						"south": { "texture": "#handle", "uv": [ 1.5, 5.0, 3.0, 6.5 ], "windMode": [-1,-1,-1,-1] },
+						"west": { "texture": "#handle", "uv": [ 0.5, 7.0, 3.0, 8.5 ] },
+						"up": { "texture": "#handle", "uv": [ 6.0, 7.0, 7.5, 9.5 ] },
+						"down": { "texture": "#handle", "uv": [ 6.0, 7.0, 7.5, 9.5 ] }
+					}
+				}
+			]
+		}
+	]}
